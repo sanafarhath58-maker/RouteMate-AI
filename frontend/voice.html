@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Voice Assistant | RouteMate AI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="brand">
+        <span class="logo">🚌</span>
+        <div>
+            <h2>RouteMate AI</h2>
+            <p>Smart Bus Station Assistant</p>
+        </div>
+    </div>
+    <a href="index.html" class="home-link">⌂ Home</a>
+</header>
+
+<main class="destination-page voice-page">
+
+    <div class="page-heading">
+        <span class="tag">YOUR PERSONAL AI ASSISTANT</span>
+        <h1>How can I help you?</h1>
+        <p>Speak naturally. We'll help you find your bus.</p>
+    </div>
+
+    <section class="voice-card">
+
+        <div class="voice-robot">🤖</div>
+
+        <h2>RouteMate Assistant</h2>
+        <p id="voiceStatus">Tap the microphone and speak.</p>
+
+        <button id="micButton" class="mic-button">
+            🎙️
+        </button>
+
+        <div class="voice-wave">〰️ 〰️ 〰️</div>
+
+        <div class="recognized-box">
+            <strong>You said:</strong>
+            <p id="recognizedText">Your speech will appear here.</p>
+        </div>
+
+        <div class="recognized-box">
+            <strong>Assistant:</strong>
+            <p id="assistantResponse">Hello! Where would you like to go?</p>
+        </div>
+
+        <div class="voice-input">
+            <input id="voiceTextInput"
+                type="text"
+                placeholder="Type your destination...">
+            <button id="sendVoiceText">Send</button>
+        </div>
+
+        <button id="stopSpeaking" class="guidance-btn">
+            Stop Speaking
+        </button>
+
+    </section>
+
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>

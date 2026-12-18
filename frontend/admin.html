@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RouteMate AI | Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <h2>🚌 RouteMate AI</h2>
+    <span>Admin Dashboard</span>
+    <a href="index.html">Passenger View</a>
+</header>
+
+<main class="admin-container">
+    <section class="admin-heading">
+        <div>
+            <h1>Admin Dashboard</h1>
+            <p>Manage buses, schedules and platform information.</p>
+        </div>
+        <span class="demo-label">DEMO DATA</span>
+    </section>
+
+    <section class="admin-stats">
+        <div class="admin-card">
+            <h3>Total Buses</h3>
+            <p id="totalBuses">3</p>
+        </div>
+        <div class="admin-card">
+            <h3>Active Routes</h3>
+            <p>3</p>
+        </div>
+        <div class="admin-card">
+            <h3>Platforms</h3>
+            <p>5</p>
+        </div>
+        <div class="admin-card">
+            <h3>Live Alerts</h3>
+            <p id="totalAlerts">0</p>
+        </div>
+    </section>
+
+    <section class="admin-section">
+        <h2>➕ Add Bus Information</h2>
+
+        <form id="busForm" class="admin-form">
+            <input type="text" id="busName" placeholder="Bus Name / Number" required>
+            <input type="text" id="busDestination" placeholder="Destination" required>
+            <input type="text" id="busTime" placeholder="Departure Time" required>
+            <input type="text" id="busPlatform" placeholder="Platform Number" required>
+            <button type="submit">Add Bus</button>
+        </form>
+    </section>
+
+    <section class="admin-section">
+        <h2>🚌 Manage Bus Information</h2>
+        <div class="table-wrapper">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Bus</th>
+                        <th>Destination</th>
+                        <th>Time</th>
+                        <th>Platform</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="busTableBody">
+                    <tr>
+                        <td>Demo Bus 101</td>
+                        <td>Airport</td>
+                        <td>09:00 AM</td>
+                        <td>1</td>
+                        <td>Sample</td>
+                    </tr>
+                    <tr>
+                        <td>Demo Bus 202</td>
+                        <td>Warangal</td>
+                        <td>10:30 AM</td>
+                        <td>2</td>
+                        <td>Sample</td>
+                    </tr>
+                    <tr>
+                        <td>Demo Bus 303</td>
+                        <td>Vijayawada</td>
+                        <td>11:15 AM</td>
+                        <td>3</td>
+                        <td>Sample</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="admin-section">
+        <h2>📢 Publish Platform Alert</h2>
+        <form id="alertForm" class="admin-form">
+            <input type="text" id="alertMessage" placeholder="Enter alert message" required>
+            <button type="submit">Publish Alert</button>
+        </form>
+        <div id="adminAlerts"></div>
+    </section>
+
+    <p class="demo-note">
+        Note: This dashboard currently uses demonstration data.
+        It is not connected to a live bus station system.
+    </p>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

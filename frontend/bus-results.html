@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Results | RouteMate AI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="brand">
+        <span class="logo">🚌</span>
+        <div>
+            <h2>RouteMate AI</h2>
+            <p>Smart Bus Station Assistant</p>
+        </div>
+    </div>
+    <a href="index.html" class="home-link">⌂ Home</a>
+</header>
+
+<main class="destination-page">
+
+    <div class="page-heading">
+        <span class="tag">YOUR JOURNEY</span>
+        <h1>Available Buses</h1>
+        <p>Choose the bus that takes you to your destination.</p>
+    </div>
+
+    <div class="results-heading">
+        <h2 id="resultTitle">Buses for your destination</h2>
+        <span>3 buses found</span>
+    </div>
+
+    <section class="bus-list">
+
+        <article class="bus-card">
+            <div class="bus-icon">🚌</div>
+            <div class="bus-info">
+                <h3>218 – Airport Express</h3>
+                <p>📍 Platform 4</p>
+                <p>🕒 10:30 AM</p>
+                <span class="bus-status">● Sample Schedule</span>
+            </div>
+            <button class="route-btn" data-platform="4">
+                View Route →
+            </button>
+        </article>
+
+        <article class="bus-card">
+            <div class="bus-icon">🚌</div>
+            <div class="bus-info">
+                <h3>220 – Airport Special</h3>
+                <p>📍 Platform 6</p>
+                <p>🕒 10:40 AM</p>
+                <span class="bus-status">● Sample Schedule</span>
+            </div>
+            <button class="route-btn" data-platform="6">
+                View Route →
+            </button>
+        </article>
+
+        <article class="bus-card">
+            <div class="bus-icon">🚌</div>
+            <div class="bus-info">
+                <h3>225 – Express Deluxe</h3>
+                <p>📍 Platform 5</p>
+                <p>🕒 10:50 AM</p>
+                <span class="bus-status">● Sample Schedule</span>
+            </div>
+            <button class="route-btn" data-platform="5">
+                View Route →
+            </button>
+        </article>
+
+    </section>
+
+    <p class="help-text">
+        Sample demonstration schedules – not live bus information.
+    </p>
+
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>

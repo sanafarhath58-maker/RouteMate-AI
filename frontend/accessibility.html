@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessibility | RouteMate AI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="brand">
+        <span class="logo">🚌</span>
+        <div>
+            <h2>RouteMate AI</h2>
+            <p>Smart Bus Station Assistant</p>
+        </div>
+    </div>
+    <a href="index.html" class="home-link">⌂ Home</a>
+</header>
+
+<main class="destination-page">
+
+    <div class="page-heading">
+        <span class="tag">TRAVEL WITHOUT BARRIERS</span>
+        <h1>Accessibility Settings</h1>
+        <p>Customize your experience for comfortable travel.</p>
+    </div>
+
+    <section class="accessibility-card">
+
+        <label class="setting-row">
+            <span>
+                <strong>🌐 Language</strong>
+                <small>Choose your preferred language</small>
+            </span>
+            <select id="preferredLanguage">
+                <option value="en">English</option>
+                <option value="te">తెలుగు</option>
+                <option value="hi">हिन्दी</option>
+            </select>
+        </label>
+
+        <label class="setting-row">
+            <span>
+                <strong>🔠 Large Text</strong>
+                <small>Increase text size</small>
+            </span>
+            <input type="checkbox" id="largeText">
+        </label>
+
+        <label class="setting-row">
+            <span>
+                <strong>⚫ High Contrast</strong>
+                <small>Improve text visibility</small>
+            </span>
+            <input type="checkbox" id="highContrast">
+        </label>
+
+        <label class="setting-row">
+            <span>
+                <strong>🔊 Audio Guidance</strong>
+                <small>Enable spoken instructions</small>
+            </span>
+            <input type="checkbox" id="audioGuidance">
+        </label>
+
+        <label class="setting-row">
+            <span>
+                <strong>🎯 Simplified Interface</strong>
+                <small>Use a simpler layout</small>
+            </span>
+            <input type="checkbox" id="simpleMode">
+        </label>
+
+        <button id="saveAccessibility" class="search-buses-btn">
+            Save Preferences
+        </button>
+
+    </section>
+
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>

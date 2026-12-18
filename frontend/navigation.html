@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Navigation | RouteMate AI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="brand">
+        <span class="logo">🚌</span>
+        <div>
+            <h2>RouteMate AI</h2>
+            <p>Smart Bus Station Assistant</p>
+        </div>
+    </div>
+    <a href="index.html" class="home-link">⌂ Home</a>
+</header>
+
+<main class="destination-page">
+
+    <div class="page-heading">
+        <span class="tag">YOUR JOURNEY GUIDE</span>
+        <h1>Find Your Platform</h1>
+        <p>Follow the directions to reach your bus.</p>
+    </div>
+
+    <section class="navigation-card">
+
+        <div class="platform-info">
+            <span>YOUR BUS PLATFORM</span>
+            <h2 id="platformNumber">Platform 4</h2>
+        </div>
+
+        <div class="station-map">
+            <div class="map-location">📍 You are here</div>
+            <div class="map-path">⬇️ Walk straight for 120 metres ⬇️</div>
+            <div class="map-platform">🚌 Platform 4</div>
+            <p class="sample-note">Sample station layout for demonstration</p>
+        </div>
+
+        <div class="walking-info">
+            <h3>🚶 Walking Instructions</h3>
+            <p>1. Start from your current location.</p>
+            <p>2. Walk straight towards the bus area.</p>
+            <p>3. Follow the signs to your platform.</p>
+            <p>4. Reach your selected platform.</p>
+        </div>
+
+        <button id="startNavigation" class="search-buses-btn">
+            Start Navigation →
+        </button>
+
+        <button id="voiceGuidance" class="guidance-btn">
+            🔊 Voice Guidance
+        </button>
+
+    </section>
+
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
