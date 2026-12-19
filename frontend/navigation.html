@@ -9,62 +9,125 @@
 </head>
 <body>
 
-<header class="navbar">
-    <div class="brand">
-        <span class="logo">🚌</span>
-        <div>
-            <h2>RouteMate AI</h2>
-            <p>Smart Bus Station Assistant</p>
-        </div>
-    </div>
-    <a href="index.html" class="home-link">⌂ Home</a>
+<header class="rm-header">
+    <a href="index.html" class="rm-brand">
+        <span class="rm-brand-name">ROUTEMATE <span>AI</span></span>
+        <small>SMART TRANSIT INFORMATION</small>
+    </a>
+    <nav class="rm-nav">
+        <a href="index.html">Home</a>
+        <a href="destination.html">Find Buses</a>
+        <a href="bus-results.html">Bus Services</a>
+    </nav>
 </header>
 
-<main class="destination-page">
+<main class="navigation-page">
 
-    <div class="page-heading">
-        <span class="tag">YOUR JOURNEY GUIDE</span>
-        <h1>Find Your Platform</h1>
-        <p>Follow the directions to reach your bus.</p>
-    </div>
+    <section class="navigation-hero">
+        <span class="section-eyebrow">STATION WAYFINDING</span>
+        <h1>Platform Navigation</h1>
+        <p>Follow the guidance below to reach your designated boarding platform.</p>
+    </section>
 
-    <section class="navigation-card">
+    <section class="navigation-layout">
 
-        <div class="platform-info">
-            <span>YOUR BUS PLATFORM</span>
-            <h2 id="platformNumber">Platform 4</h2>
+        <div class="navigation-card">
+            <span class="section-eyebrow">YOUR BOARDING INFORMATION</span>
+            <h2>Assigned Platform</h2>
+
+            <div class="platform-display">
+                <span>PLATFORM</span>
+                <strong id="platformNumber">4</strong>
+            </div>
+
+            <div class="location-status">
+                <span class="status-indicator"></span>
+                Station layout demonstration
+            </div>
+
+            <div class="navigation-divider"></div>
+
+            <h3>Walking Directions</h3>
+
+            <ol class="walking-steps">
+                <li>Start from your current location.</li>
+                <li>Proceed towards the main bus boarding area.</li>
+                <li>Follow the directional signs inside the station.</li>
+                <li>Locate your assigned platform number.</li>
+                <li>Confirm your bus details before boarding.</li>
+            </ol>
+
+            <div class="navigation-actions">
+                <button id="startNavigation" type="button">
+                    Start Navigation
+                </button>
+
+                <button id="voiceGuidance" type="button" class="secondary-btn">
+                    Voice Guidance
+                </button>
+            </div>
+
+            <p class="navigation-note">
+                Walking directions are illustrative. Actual station routes
+                may differ. Follow official station signage.
+            </p>
         </div>
 
-        <div class="station-map">
-            <div class="map-location">📍 You are here</div>
-            <div class="map-path">⬇️ Walk straight for 120 metres ⬇️</div>
-            <div class="map-platform">🚌 Platform 4</div>
-            <p class="sample-note">Sample station layout for demonstration</p>
-        </div>
+        <aside class="navigation-side-card">
+            <span class="section-eyebrow">TRAVEL ASSISTANCE</span>
+            <h3>Before You Proceed</h3>
+            <ul>
+                <li>Verify your bus number.</li>
+                <li>Check the departure time.</li>
+                <li>Confirm the platform with station staff.</li>
+                <li>Allow sufficient time for boarding.</li>
+            </ul>
 
-        <div class="walking-info">
-            <h3>🚶 Walking Instructions</h3>
-            <p>1. Start from your current location.</p>
-            <p>2. Walk straight towards the bus area.</p>
-            <p>3. Follow the signs to your platform.</p>
-            <p>4. Reach your selected platform.</p>
-        </div>
-
-        <button id="startNavigation" class="search-buses-btn">
-            Start Navigation →
-        </button>
-
-        <button id="voiceGuidance" class="guidance-btn">
-            🔊 Voice Guidance
-        </button>
+            <a href="lost.html" class="help-link">Need assistance?</a>
+        </aside>
 
     </section>
 
 </main>
 
-<div id="toast" class="toast"></div>
+<footer class="rm-footer">
+    <strong>ROUTEMATE AI</strong>
+    <p>Smart Transit Information Platform</p>
+    <small>Prototype demonstration · 2026</small>
+</footer>
 
+<div id="toast" class="toast"></div>
 <script src="js/app.js"></script>
+
+<script>
+(function () {
+    const params = new URLSearchParams(window.location.search);
+    const platform = params.get("platform") || "4";
+
+    document.getElementById("platformNumber").textContent = platform;
+
+    document.getElementById("startNavigation").addEventListener("click", function () {
+        alert("Navigation guidance started. Please follow official station signage.");
+    });
+
+    document.getElementById("voiceGuidance").addEventListener("click", function () {
+        if (!("speechSynthesis" in window)) {
+            alert("Voice guidance is not supported in this browser.");
+            return;
+        }
+
+        window.speechSynthesis.cancel();
+
+        const message = new SpeechSynthesisUtterance(
+            "Proceed towards the bus boarding area. Follow station signs to Platform " +
+            platform + ". Confirm your bus details before boarding."
+        );
+
+        message.lang = "en-IN";
+        window.speechSynthesis.speak(message);
+    });
+})();
+</script>
 
 </body>
 </html>

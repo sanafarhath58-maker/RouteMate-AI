@@ -4,63 +4,147 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>I'm Lost | RouteMate AI</title>
+    <title>Travel Assistance | RouteMate AI</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<header class="navbar">
-    <div class="brand">
-        <span class="logo">🚌</span>
-        <div>
-            <h2>RouteMate AI</h2>
-            <p>Smart Bus Station Assistant</p>
-        </div>
-    </div>
-    <a href="index.html" class="home-link">⌂ Home</a>
+<header class="rm-header">
+    <a href="index.html" class="rm-brand">
+        <span class="rm-brand-name">ROUTEMATE <span>AI</span></span>
+        <small>SMART TRANSIT INFORMATION</small>
+    </a>
+    <nav class="rm-nav">
+        <a href="index.html">Home</a>
+        <a href="destination.html">Find Buses</a>
+        <a href="voice.html">AI Assistance</a>
+    </nav>
 </header>
 
-<main class="destination-page lost-page">
+<main class="lost-page">
 
-    <section class="lost-card">
+    <section class="lost-hero">
+        <span class="section-eyebrow">TRAVEL SUPPORT</span>
+        <h1>Need Assistance?</h1>
+        <p>We're here to help you find your way around the bus station.</p>
+    </section>
 
-        <div class="lost-robot">🤖</div>
+    <section class="lost-content">
 
-        <span class="tag">YOU ARE NOT ALONE</span>
-
-        <h1>Don't worry!<br>We'll help you.</h1>
-
-        <p>
-            Take a deep breath. Tell us where you want to go.
-            We'll guide you step by step.
-        </p>
-
-        <button id="lostVoice" class="lost-action">
-            🎙️ Speak to AI Assistant
-        </button>
-
-        <button id="lostScan" class="lost-action secondary">
-            📷 Scan Bus Board
-        </button>
-
-        <button id="lostSearch" class="lost-action secondary">
-            🔍 Find My Bus
-        </button>
-
-        <div class="lost-guidance">
-            <h3>What should I do?</h3>
-            <p>1. Stay in a safe public area.</p>
-            <p>2. Tell us your destination.</p>
-            <p>3. Follow the verified platform information.</p>
-            <p>4. Ask station staff for help if needed.</p>
+        <div class="lost-intro-card">
+            <span class="lost-label">ROUTEMATE SUPPORT</span>
+            <h2>Let us help you continue your journey.</h2>
+            <p>
+                Choose the type of assistance you need.
+                Our platform will guide you to the relevant travel information.
+            </p>
         </div>
+
+        <div class="lost-options">
+
+            <a href="destination.html" class="lost-option">
+                <span class="lost-option-number">01</span>
+                <div>
+                    <h3>Find My Destination</h3>
+                    <p>Search for your destination and available bus services.</p>
+                </div>
+                <span class="lost-arrow">→</span>
+            </a>
+
+            <a href="navigation.html" class="lost-option">
+                <span class="lost-option-number">02</span>
+                <div>
+                    <h3>Find My Platform</h3>
+                    <p>View platform guidance and sample walking directions.</p>
+                </div>
+                <span class="lost-arrow">→</span>
+            </a>
+
+            <a href="voice.html" class="lost-option">
+                <span class="lost-option-number">03</span>
+                <div>
+                    <h3>Talk to AI Assistant</h3>
+                    <p>Use voice or text to ask for travel assistance.</p>
+                </div>
+                <span class="lost-arrow">→</span>
+            </a>
+
+            <a href="scanner.html" class="lost-option">
+                <span class="lost-option-number">04</span>
+                <div>
+                    <h3>Scan Bus Information</h3>
+                    <p>Upload a bus board image to explore information extraction.</p>
+                </div>
+                <span class="lost-arrow">→</span>
+            </a>
+
+        </div>
+
+        
+       <div class="lost-contact-card">
+    <div>
+        <span class="section-eyebrow">PERSONAL ASSISTANCE</span>
+        <h2>Still need help?</h2>
+        <p>
+            Contact station support for travel guidance and assistance.
+        </p>
+    </div>
+
+    <button type="button" class="lost-contact-note"
+            onclick="toggleStationContacts()" aria-expanded="false"
+            id="stationContactButton">
+        View Contact Details →
+    </button>
+</div>
+
+<div id="stationContacts" class="station-contacts" hidden>
+    <h3>Station Assistance Contacts</h3>
+    <p class="contact-demo-note">
+        Demonstration contact details — replace with verified station numbers.
+    </p>
+
+    <div class="station-contact-row">
+        <div>
+            <strong>Station Enquiry</strong>
+            <p>Demo contact number</p>
+        </div>
+        <a href="tel:0000000000">00000 00000</a>
+    </div>
+
+    <div class="station-contact-row">
+        <div>
+            <strong>Passenger Assistance</strong>
+            <p>Demo contact number</p>
+        </div>
+        <a href="tel:0000000000">00000 00000</a>
+    </div>
+
+    <div class="station-contact-row">
+        <div>
+            <strong>Emergency Support</strong>
+            <p>Use verified local emergency services.</p>
+        </div>
+        <a href="tel:112">112</a>
+    </div>
+</div>
+
+        <p class="lost-disclaimer">
+            RouteMate AI is a demonstration platform. For urgent help,
+            safety concerns or verified station information, contact
+            authorised station personnel.
+        </p>
 
     </section>
 
 </main>
 
-<div id="toast" class="toast"></div>
+<footer class="rm-footer">
+    <strong>ROUTEMATE AI</strong>
+    <p>Smart Transit Information Platform</p>
+    <small>Prototype demonstration · 2026</small>
+</footer>
 
+<div id="toast" class="toast"></div>
 <script src="js/app.js"></script>
 
 </body>

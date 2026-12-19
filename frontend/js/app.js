@@ -1,9 +1,15 @@
 
+/* ==========================================
+   ROUTEMATE AI - MAIN JAVASCRIPT
+   ========================================== */
+
+/* ---------- COMMON FUNCTIONS ---------- */
+
 const toast = document.getElementById("toast");
 
 function showMessage(message) {
     if (!toast) {
-        alert(message);
+        console.log(message);
         return;
     }
 
@@ -15,12 +21,167 @@ function showMessage(message) {
     }, 2500);
 }
 
-// HOME PAGE
-const homeDestination = document.getElementById("destination");
-const homeSearchBtn = document.getElementById("searchBtn");
+function getStoredData(key, fallback) {
+    try {
+        const data = localStorage.getItem(key);
+        return data ? JSON.parse(data) : fallback;
+    } catch (error) {
+        console.error("Storage error:", error);
+        return fallback;
+    }
+}
+
+/* ---------- ACCESSIBILITY STYLES ---------- */
+
+const accessibilityStyle = document.createElement("style");
+
+accessibilityStyle.textContent = `
+    body.large-text {
+        font-size: 120% !important;
+    }
+
+    body.large-text p,
+    body.large-text a,
+    body.large-text button,
+    body.large-text label,
+    body.large-text input,
+    body.large-text select,
+    body.large-text span {
+        font-size: 1.1em;
+    }
+
+    body.high-contrast {
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    body.high-contrast p,
+    body.high-contrast h1,
+    body.high-contrast h2,
+    body.high-contrast h3,
+    body.high-contrast strong,
+    body.high-contrast label,
+    body.high-contrast a {
+        color: #000000 !important;
+    }
+
+    body.high-contrast button {
+        border: 2px solid #000000 !important;
+    }
+
+    body.reduced-motion *,
+    body.reduced-motion *::before,
+    body.reduced-motion *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+`;
+
+document.head.appendChild(accessibilityStyle);
+
+/* ---------- ACCESSIBILITY SETTINGS ---------- */
+
+(function () {
+    const largeText = document.getElementById("largeText");
+    const highContrast = document.getElementById("highContrast");
+    const voiceAssist = document.getElementById("voiceAssist");
+    const reducedMotion = document.getElementById("reducedMotion");
+    const accessLanguage = document.getElementById("accessLanguage");
+
+    const saveButton = document.getElementById("saveAccessSettings");
+    const resetButton = document.getElementById("resetAccessSettings");
+    const accessStatus = document.getElementById("accessStatus");
+
+    const storageKey = "routeMateAccessibility";
+
+    function applySettings(settings) {
+        document.body.classList.toggle("large-text", !!settings.largeText);
+        document.body.classList.toggle("high-contrast", !!settings.highContrast);
+        document.body.classList.toggle("reduced-motion", !!settings.reducedMotion);
+
+        document.documentElement.lang = settings.language || "en";
+    }
+
+    function loadSettings() {
+        const settings = getStoredData(storageKey, {
+            largeText: false,
+            highContrast: false,
+            voiceAssist: false,
+            reducedMotion: false,
+            language: "en"
+        });
+
+        if (largeText) largeText.checked = !!settings.largeText;
+        if (highContrast) highContrast.checked = !!settings.highContrast;
+        if (voiceAssist) voiceAssist.checked = !!settings.voiceAssist;
+        if (reducedMotion) reducedMotion.checked = !!settings.reducedMotion;
+
+        if (accessLanguage) {
+            accessLanguage.value = settings.language || "en";
+        }
+
+        applySettings(settings);
+    }
+
+    // Apply saved settings on every page
+    loadSettings();
+
+    // Save accessibility preferences
+    if (saveButton) {
+        saveButton.addEventListener("click", function () {
+            const preferences = {
+                largeText: largeText ? largeText.checked : false,
+                highContrast: highContrast ? highContrast.checked : false,
+                voiceAssist: voiceAssist ? voiceAssist.checked : false,
+                reducedMotion: reducedMotion ? reducedMotion.checked : false,
+                language: accessLanguage ? accessLanguage.value : "en"
+            };
+
+            localStorage.setItem(storageKey, JSON.stringify(preferences));
+
+            applySettings(preferences);
+
+            if (accessStatus) {
+                accessStatus.textContent = "Your preferences have been saved successfully!";
+            }
+
+            showMessage("Accessibility preferences saved!");
+        });
+    }
+
+    // Reset accessibility preferences
+    if (resetButton) {
+        resetButton.addEventListener("click", function () {
+            const defaultSettings = {
+                largeText: false,
+                highContrast: false,
+                voiceAssist: false,
+                reducedMotion: false,
+                language: "en"
+            };
+
+            localStorage.setItem(storageKey, JSON.stringify(defaultSettings));
+
+            loadSettings();
+
+            if (accessStatus) {
+                accessStatus.textContent = "Settings have been reset to default.";
+            }
+
+            showMessage("Accessibility settings reset!");
+        });
+    }
+})();
+
+/* ---------- HOME PAGE SEARCH ---------- */
+
+const homeDestination = document.getElementById("homeDestination");
+const homeSearchBtn = document.getElementById("homeSearchBtn");
 
 if (homeSearchBtn && homeDestination) {
-    homeSearchBtn.addEventListener("click", () => {
+    homeSearchBtn.addEventListener("click", function () {
         const place = homeDestination.value.trim();
 
         if (!place) {
@@ -29,70 +190,55 @@ if (homeSearchBtn && homeDestination) {
         }
 
         window.location.href =
-            "destination.html?q=" + encodeURIComponent(place);
+            "bus-results.html?q=" + encodeURIComponent(place);
     });
 }
 
-// HOME PAGE ACTIONS
+// Home page action buttons
 document.querySelectorAll("[data-page]").forEach(button => {
-    button.addEventListener("click", () => {
+    button.addEventListener("click", function () {
         showMessage("Opening " + button.dataset.page);
     });
 });
 
-// LANGUAGE
-const language = document.getElementById("language");
+/* ---------- DESTINATION PAGE ---------- */
 
-if (language) {
-    language.addEventListener("change", () => {
-        showMessage("Language selected: " + language.value);
-    });
-}
+const destinationInput = document.getElementById("destinationInput");
+const popularCards = document.querySelectorAll(".destination-card");
+const searchBuses = document.getElementById("searchBuses");
+const clearSearch = document.getElementById("clearSearch");
+const recentSearches = document.getElementById("recentSearches");
 
-// DESTINATION PAGE
-const destinationInput =
-    document.getElementById("destinationInput");
-
-const popularCards =
-    document.querySelectorAll(".destination-card");
-
-const searchBuses =
-    document.getElementById("searchBuses");
-
-const clearSearch =
-    document.getElementById("clearSearch");
-
-const recentSearches =
-    document.getElementById("recentSearches");
-
-// Read destination from Home Page
+// Read destination from URL
 if (destinationInput) {
     const params = new URLSearchParams(window.location.search);
     destinationInput.value = params.get("q") || "";
 }
 
-// Popular destination selection
+// Popular destinations
 popularCards.forEach(card => {
-    card.addEventListener("click", () => {
-        destinationInput.value = card.dataset.destination;
+    card.addEventListener("click", function () {
+        if (destinationInput) {
+            destinationInput.value = card.dataset.destination || "";
+        }
     });
 });
 
-// Clear search
+// Clear destination
 if (clearSearch && destinationInput) {
-    clearSearch.addEventListener("click", () => {
+    clearSearch.addEventListener("click", function () {
         destinationInput.value = "";
         destinationInput.focus();
     });
 }
 
-// Display recent searches
+// Recent searches
 function displayRecentSearches() {
     if (!recentSearches) return;
 
-    const searches = JSON.parse(
-        localStorage.getItem("routeMateRecent") || "[]"
-    );
+    const searches = getStoredData("routeMateRecent", []);
+
+    recentSearches.innerHTML = "";
 
     if (searches.length === 0) {
         recentSearches.innerHTML =
@@ -100,15 +246,15 @@ function displayRecentSearches() {
         return;
     }
 
-    recentSearches.innerHTML = "";
-
     searches.forEach(place => {
         const item = document.createElement("div");
         item.className = "recent-item";
         item.textContent = "🕘 " + place;
 
-        item.addEventListener("click", () => {
-            destinationInput.value = place;
+        item.addEventListener("click", function () {
+            if (destinationInput) {
+                destinationInput.value = place;
+            }
         });
 
         recentSearches.appendChild(item);
@@ -118,8 +264,8 @@ function displayRecentSearches() {
 displayRecentSearches();
 
 // Search buses
-if (searchBuses) {
-    searchBuses.addEventListener("click", () => {
+if (searchBuses && destinationInput) {
+    searchBuses.addEventListener("click", function () {
         const place = destinationInput.value.trim();
 
         if (!place) {
@@ -127,34 +273,29 @@ if (searchBuses) {
             return;
         }
 
-        let searches = JSON.parse(
-            localStorage.getItem("routeMateRecent") || "[]"
-        );
+        let searches = getStoredData("routeMateRecent", []);
 
         searches = [
             place,
             ...searches.filter(item => item !== place)
         ].slice(0, 5);
 
-        localStorage.setItem(
-            "routeMateRecent",
-            JSON.stringify(searches)
-        );
+        localStorage.setItem("routeMateRecent", JSON.stringify(searches));
 
         showMessage("Destination selected: " + place);
 
         setTimeout(() => {
             window.location.href =
                 "bus-results.html?q=" + encodeURIComponent(place);
-        }, 1000);
+        }, 700);
     });
 }
 
-// Voice search
+// Voice destination search
 const voiceSearch = document.getElementById("voiceSearch");
 
 if (voiceSearch) {
-    voiceSearch.addEventListener("click", () => {
+    voiceSearch.addEventListener("click", function () {
         const SpeechRecognition =
             window.SpeechRecognition ||
             window.webkitSpeechRecognition;
@@ -166,23 +307,26 @@ if (voiceSearch) {
 
         const recognition = new SpeechRecognition();
         recognition.lang = "en-IN";
-        recognition.start();
 
-        showMessage("Listening... Speak your destination.");
-
-        recognition.onresult = (event) => {
-            destinationInput.value =
-                event.results[0][0].transcript;
+        recognition.onstart = function () {
+            showMessage("Listening... Speak your destination.");
         };
 
-        recognition.onerror = () => {
+        recognition.onresult = function (event) {
+            if (destinationInput) {
+                destinationInput.value = event.results[0][0].transcript;
+            }
+        };
+
+        recognition.onerror = function () {
             showMessage("Voice recognition failed. Please try again.");
         };
+
+        recognition.start();
     });
 }
 
-
-// BUS RESULTS PAGE
+/* ---------- BUS RESULTS PAGE ---------- */
 
 const resultTitle = document.getElementById("resultTitle");
 
@@ -193,19 +337,17 @@ if (resultTitle) {
     resultTitle.textContent = "Available buses for " + destination;
 }
 
-// BUS ROUTE BUTTONS
-
+// Static route buttons
 document.querySelectorAll(".route-btn").forEach(button => {
-    button.addEventListener("click", () => {
-        const platform = button.dataset.platform;
+    button.addEventListener("click", function () {
+        const platform = button.dataset.platform || "4";
 
         window.location.href =
-            "navigation.html?platform=" + platform;
+            "navigation.html?platform=" + encodeURIComponent(platform);
     });
 });
 
-
-// PLATFORM NAVIGATION PAGE
+/* ---------- PLATFORM NAVIGATION ---------- */
 
 const platformNumber = document.getElementById("platformNumber");
 
@@ -216,6 +358,7 @@ if (platformNumber) {
     platformNumber.textContent = "Platform " + platform;
 
     const mapPlatform = document.querySelector(".map-platform");
+
     if (mapPlatform) {
         mapPlatform.textContent = "🚌 Platform " + platform;
     }
@@ -224,7 +367,7 @@ if (platformNumber) {
 const startNavigation = document.getElementById("startNavigation");
 
 if (startNavigation) {
-    startNavigation.addEventListener("click", () => {
+    startNavigation.addEventListener("click", function () {
         showMessage("Navigation started! Follow the sample directions.");
     });
 }
@@ -232,8 +375,12 @@ if (startNavigation) {
 const voiceGuidance = document.getElementById("voiceGuidance");
 
 if (voiceGuidance) {
-    voiceGuidance.addEventListener("click", () => {
-        const text = platformNumber.textContent +
+    voiceGuidance.addEventListener("click", function () {
+        const platform = platformNumber
+            ? platformNumber.textContent
+            : "Your platform";
+
+        const text = platform +
             ". Please follow the displayed sample directions.";
 
         if ("speechSynthesis" in window) {
@@ -245,8 +392,7 @@ if (voiceGuidance) {
     });
 }
 
-
-// VOICE ASSISTANT
+/* ---------- OLD VOICE ASSISTANT SUPPORT ---------- */
 
 const micButton = document.getElementById("micButton");
 const voiceStatus = document.getElementById("voiceStatus");
@@ -257,22 +403,25 @@ const sendVoiceText = document.getElementById("sendVoiceText");
 const stopSpeaking = document.getElementById("stopSpeaking");
 
 function respondToUser(message) {
-    recognizedText.textContent = message;
+    if (recognizedText) {
+        recognizedText.textContent = message;
+    }
 
-    assistantResponse.textContent =
-        "I understood your request: " + message +
-        ". AI bus matching will be connected with Gemini next.";
+    const reply = "I understood your request: " + message +
+        ". Gemini AI integration will provide smart travel assistance.";
+
+    if (assistantResponse) {
+        assistantResponse.textContent = reply;
+    }
 
     if ("speechSynthesis" in window) {
         speechSynthesis.cancel();
-        speechSynthesis.speak(
-            new SpeechSynthesisUtterance(assistantResponse.textContent)
-        );
+        speechSynthesis.speak(new SpeechSynthesisUtterance(reply));
     }
 }
 
 if (micButton) {
-    micButton.addEventListener("click", () => {
+    micButton.addEventListener("click", function () {
         const SpeechRecognition =
             window.SpeechRecognition ||
             window.webkitSpeechRecognition;
@@ -285,21 +434,23 @@ if (micButton) {
         const recognition = new SpeechRecognition();
         recognition.lang = "en-IN";
 
-        voiceStatus.textContent = "Listening...";
+        if (voiceStatus) {
+            voiceStatus.textContent = "Listening...";
+        }
 
-        recognition.onresult = (event) => {
+        recognition.onresult = function (event) {
             const message = event.results[0][0].transcript;
-            voiceStatus.textContent = "Speech recognized!";
+
+            if (voiceStatus) {
+                voiceStatus.textContent = "Speech recognized!";
+            }
+
             respondToUser(message);
         };
 
-        recognition.onerror = () => {
-            voiceStatus.textContent = "Please try speaking again.";
-        };
-
-        recognition.onend = () => {
-            if (voiceStatus.textContent === "Listening...") {
-                voiceStatus.textContent = "Tap the microphone and speak.";
+        recognition.onerror = function () {
+            if (voiceStatus) {
+                voiceStatus.textContent = "Please try speaking again.";
             }
         };
 
@@ -307,8 +458,8 @@ if (micButton) {
     });
 }
 
-if (sendVoiceText) {
-    sendVoiceText.addEventListener("click", () => {
+if (sendVoiceText && voiceTextInput) {
+    sendVoiceText.addEventListener("click", function () {
         const message = voiceTextInput.value.trim();
 
         if (!message) {
@@ -322,162 +473,116 @@ if (sendVoiceText) {
 }
 
 if (stopSpeaking) {
-    stopSpeaking.addEventListener("click", () => {
+    stopSpeaking.addEventListener("click", function () {
         if ("speechSynthesis" in window) {
             speechSynthesis.cancel();
         }
+
         showMessage("Voice stopped.");
     });
 }
 
-
-// BUS BOARD SCANNER
+/* ---------- BUS BOARD SCANNER ---------- */
 
 const boardImage = document.getElementById("boardImage");
 const imagePreview = document.getElementById("imagePreview");
-const scanBoard = document.getElementById("scanBoard");
+
+const scanBoard =
+    document.getElementById("scanBoard") ||
+    document.getElementById("scanBoardBtn");
+
+const scanResult =
+    document.getElementById("scanResult") ||
+    document.getElementById("scanNote");
+
 const confirmScan = document.getElementById("confirmScan");
 
 let selectedImage = false;
 
+// Upload and preview image
 if (boardImage) {
-    boardImage.addEventListener("change", () => {
+    boardImage.addEventListener("change", function () {
         const file = boardImage.files[0];
 
         if (!file) return;
 
         if (!file.type.startsWith("image/")) {
             showMessage("Please select an image file.");
+            boardImage.value = "";
             return;
         }
 
-        imagePreview.src = URL.createObjectURL(file);
-        imagePreview.style.display = "block";
+        if (imagePreview) {
+            imagePreview.src = URL.createObjectURL(file);
+            imagePreview.style.display = "block";
+        }
+
+        const previewContainer =
+            document.getElementById("imagePreviewContainer");
+
+        if (previewContainer) {
+            previewContainer.style.display = "block";
+        }
+
         selectedImage = true;
 
         showMessage("Image uploaded successfully!");
     });
 }
 
+// Scan uploaded image (demo until Gemini Vision is connected)
 if (scanBoard) {
-    scanBoard.addEventListener("click", () => {
+    scanBoard.addEventListener("click", function () {
         if (!selectedImage) {
             showMessage("Please upload a bus board image first.");
             return;
         }
 
-        document.getElementById("scanNote").textContent =
-            "Image ready. Gemini Vision integration is required to extract actual details.";
+        if (scanResult) {
+            scanResult.textContent =
+                "Image uploaded successfully. Gemini Vision integration is required to extract actual bus details.";
+        }
 
         showMessage("Image ready for AI scanning!");
     });
 }
 
 if (confirmScan) {
-    confirmScan.addEventListener("click", () => {
+    confirmScan.addEventListener("click", function () {
         showMessage("No verified bus information to confirm yet.");
     });
 }
 
-
-// ACCESSIBILITY SETTINGS
-
-const saveAccessibility =
-    document.getElementById("saveAccessibility");
-
-if (saveAccessibility) {
-
-    const settings = [
-        "largeText",
-        "highContrast",
-        "audioGuidance",
-        "simpleMode"
-    ];
-
-    // Load saved preferences
-    const saved = JSON.parse(
-        localStorage.getItem("routeMateAccessibility") || "{}"
-    );
-
-    settings.forEach(id => {
-        const control = document.getElementById(id);
-
-        if (control) {
-            control.checked = saved[id] || false;
-        }
-    });
-
-    const preferredLanguage =
-        document.getElementById("preferredLanguage");
-
-    preferredLanguage.value = saved.language || "en";
-
-    saveAccessibility.addEventListener("click", () => {
-
-        const preferences = {
-            language: preferredLanguage.value
-        };
-
-        settings.forEach(id => {
-            preferences[id] =
-                document.getElementById(id).checked;
-        });
-
-        localStorage.setItem(
-            "routeMateAccessibility",
-            JSON.stringify(preferences)
-        );
-
-        document.body.classList.toggle(
-            "large-text", preferences.largeText
-        );
-
-        document.body.classList.toggle(
-            "high-contrast", preferences.highContrast
-        );
-
-        document.body.classList.toggle(
-            "simple-mode", preferences.simpleMode
-        );
-
-        showMessage("Accessibility preferences saved!");
-    });
-}
-
-
-// I'M LOST MODE
+/* ---------- I'M LOST MODE ---------- */
 
 const lostVoice = document.getElementById("lostVoice");
 const lostScan = document.getElementById("lostScan");
 const lostSearch = document.getElementById("lostSearch");
 
 if (lostVoice) {
-    lostVoice.addEventListener("click", () => {
+    lostVoice.addEventListener("click", function () {
         window.location.href = "voice.html";
     });
 }
 
 if (lostScan) {
-    lostScan.addEventListener("click", () => {
+    lostScan.addEventListener("click", function () {
         window.location.href = "scanner.html";
     });
 }
 
 if (lostSearch) {
-    lostSearch.addEventListener("click", () => {
+    lostSearch.addEventListener("click", function () {
         window.location.href = "destination.html";
     });
 }
 
-
-
-/* ===== ROUTEMATE ADMIN DASHBOARD ===== */
+/* ---------- ADMIN DASHBOARD ---------- */
 
 (function () {
     const busForm = document.getElementById("busForm");
     const alertForm = document.getElementById("alertForm");
 
-    // Run only on the Admin Dashboard
     if (!busForm || !alertForm) return;
 
     const busTable = document.getElementById("busTableBody");
@@ -486,13 +591,28 @@ if (lostSearch) {
     const adminAlerts = document.getElementById("adminAlerts");
 
     const defaultBuses = [
-        { name: "Demo Bus 101", destination: "Airport", time: "09:00 AM", platform: "1" },
-        { name: "Demo Bus 202", destination: "Warangal", time: "10:30 AM", platform: "2" },
-        { name: "Demo Bus 303", destination: "Vijayawada", time: "11:15 AM", platform: "3" }
+        {
+            name: "Demo Bus 101",
+            destination: "Airport",
+            time: "09:00 AM",
+            platform: "1"
+        },
+        {
+            name: "Demo Bus 202",
+            destination: "Warangal",
+            time: "10:30 AM",
+            platform: "2"
+        },
+        {
+            name: "Demo Bus 303",
+            destination: "Vijayawada",
+            time: "11:15 AM",
+            platform: "3"
+        }
     ];
 
-    let buses = JSON.parse(localStorage.getItem("routemate_buses")) || defaultBuses;
-    let alerts = JSON.parse(localStorage.getItem("routemate_alerts")) || [];
+    let buses = getStoredData("routemate_buses", defaultBuses);
+    let alerts = getStoredData("routemate_alerts", []);
 
     function saveData() {
         localStorage.setItem("routemate_buses", JSON.stringify(buses));
@@ -500,12 +620,14 @@ if (lostSearch) {
     }
 
     function renderBuses() {
+        if (!busTable) return;
+
         busTable.innerHTML = "";
 
         buses.forEach(function (bus, index) {
             const row = document.createElement("tr");
 
-            [bus.name, bus.destination, bus.time, bus.platform].forEach(function (value) {
+            [bus.name, bus.destination, bus.time, bus.platform].forEach(value => {
                 const cell = document.createElement("td");
                 cell.textContent = value;
                 row.appendChild(cell);
@@ -516,6 +638,7 @@ if (lostSearch) {
 
             deleteButton.textContent = "Delete";
             deleteButton.type = "button";
+
             deleteButton.style.cssText =
                 "background:#b83232;color:white;border:0;padding:8px 12px;border-radius:6px;cursor:pointer;";
 
@@ -523,6 +646,7 @@ if (lostSearch) {
                 buses.splice(index, 1);
                 saveData();
                 renderBuses();
+                showMessage("Bus deleted successfully!");
             });
 
             actionCell.appendChild(deleteButton);
@@ -530,10 +654,14 @@ if (lostSearch) {
             busTable.appendChild(row);
         });
 
-        totalBuses.textContent = buses.length;
+        if (totalBuses) {
+            totalBuses.textContent = buses.length;
+        }
     }
 
     function renderAlerts() {
+        if (!adminAlerts) return;
+
         adminAlerts.innerHTML = "";
 
         alerts.forEach(function (message) {
@@ -543,7 +671,9 @@ if (lostSearch) {
             adminAlerts.appendChild(item);
         });
 
-        totalAlerts.textContent = alerts.length;
+        if (totalAlerts) {
+            totalAlerts.textContent = alerts.length;
+        }
     }
 
     busForm.addEventListener("submit", function (event) {
@@ -557,57 +687,62 @@ if (lostSearch) {
         };
 
         if (Object.values(newBus).some(value => !value)) {
-            alert("Please fill in all bus details.");
+            showMessage("Please fill in all bus details.");
             return;
         }
 
         buses.push(newBus);
+
         saveData();
         renderBuses();
         busForm.reset();
 
-        alert("Bus added successfully!");
+        showMessage("Bus added successfully!");
     });
 
     alertForm.addEventListener("submit", function (event) {
         event.preventDefault();
 
-        const message = document.getElementById("alertMessage").value.trim();
+        const alertInput = document.getElementById("alertMessage");
+        const message = alertInput ? alertInput.value.trim() : "";
 
-        if (!message) return;
+        if (!message) {
+            showMessage("Please enter an alert message.");
+            return;
+        }
 
         alerts.unshift(message);
+
         saveData();
         renderAlerts();
         alertForm.reset();
 
-        alert("Alert published successfully!");
+        showMessage("Alert published successfully!");
     });
 
     renderBuses();
     renderAlerts();
 })();
 
-
-/* ===== CONNECT ADMIN BUSES TO PASSENGER RESULTS ===== */
+/* ---------- CONNECT ADMIN BUSES TO RESULTS ---------- */
 
 (function () {
     const busList = document.querySelector(".bus-list");
 
-    // Run only on Bus Results page
     if (!busList) return;
 
     const savedBuses = localStorage.getItem("routemate_buses");
 
-    // Keep original sample cards if admin has not saved bus data
+    // Keep sample cards if admin has not saved bus data
     if (!savedBuses) return;
 
-    const buses = JSON.parse(savedBuses);
+    const buses = getStoredData("routemate_buses", []);
     const params = new URLSearchParams(window.location.search);
+
     const destination = (params.get("q") || "").trim().toLowerCase();
 
     const matchingBuses = buses.filter(bus =>
-        bus.destination.toLowerCase().includes(destination)
+        String(bus.destination).toLowerCase().includes(destination)
     );
 
     busList.innerHTML = "";
@@ -617,7 +752,7 @@ if (lostSearch) {
         return;
     }
 
-    matchingBuses.forEach(bus => {
+    matchingBuses.forEach(function (bus) {
         const card = document.createElement("article");
         card.className = "bus-card";
 
@@ -646,6 +781,7 @@ if (lostSearch) {
         const button = document.createElement("button");
         button.className = "route-btn";
         button.textContent = "View Route →";
+        button.type = "button";
 
         button.addEventListener("click", function () {
             window.location.href =
@@ -658,22 +794,20 @@ if (lostSearch) {
     });
 
     const count = document.querySelector(".results-heading span");
+
     if (count) {
         count.textContent = matchingBuses.length + " buses found";
     }
 })();
 
-
-/* ===== SHOW ADMIN ALERTS ON HOME PAGE ===== */
+/* ---------- SHOW ADMIN ALERTS ON HOME PAGE ---------- */
 
 (function () {
     const alertContainer = document.getElementById("passengerAlerts");
 
     if (!alertContainer) return;
 
-    const alerts = JSON.parse(
-        localStorage.getItem("routemate_alerts") || "[]"
-    );
+    const alerts = getStoredData("routemate_alerts", []);
 
     alertContainer.innerHTML = "";
 
@@ -686,6 +820,24 @@ if (lostSearch) {
         const alertCard = document.createElement("div");
         alertCard.className = "admin-alert-item";
         alertCard.textContent = "📢 " + message;
+
         alertContainer.appendChild(alertCard);
     });
 })();
+
+/* ---------- STATION STAFF CONTACTS ---------- */
+
+function toggleStationContacts() {
+    const panel = document.getElementById("stationContacts");
+    const button = document.getElementById("stationContactButton");
+
+    if (!panel || !button) return;
+
+    panel.hidden = !panel.hidden;
+
+    button.textContent = panel.hidden
+        ? "View Contact Details →"
+        : "Hide Contact Details ↑";
+
+    button.setAttribute("aria-expanded", String(!panel.hidden));
+}

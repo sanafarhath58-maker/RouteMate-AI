@@ -9,58 +9,102 @@
 </head>
 <body>
 
-<header class="navbar">
-    <div class="brand">
-        <span class="logo">🚌</span>
-        <div>
-            <h2>RouteMate AI</h2>
-            <p>Smart Bus Station Assistant</p>
-        </div>
-    </div>
-    <a href="index.html" class="home-link">⌂ Home</a>
+<header class="rm-header">
+    <a href="index.html" class="rm-brand">
+        <span class="rm-brand-name">ROUTEMATE <span>AI</span></span>
+        <small>SMART TRANSIT INFORMATION</small>
+    </a>
+    <nav class="rm-nav">
+        <a href="index.html">Home</a>
+        <a href="destination.html">Find Buses</a>
+        <a href="voice.html">AI Assistance</a>
+    </nav>
 </header>
 
-<main class="destination-page">
+<main class="scanner-page">
 
-    <div class="page-heading">
-        <span class="tag">AI POWERED SCANNING</span>
-        <h1>Scan Bus Board</h1>
-        <p>Upload a bus station board to extract travel information.</p>
-    </div>
+    <section class="scanner-hero">
+        <span class="section-eyebrow">IMAGE RECOGNITION</span>
+        <h1>Bus Board Scanner</h1>
+        <p>Upload a station information board image to extract bus details.</p>
+    </section>
 
-    <section class="scanner-card">
+    <section class="scanner-layout">
 
-        <div class="upload-area">
-            <div class="upload-icon">📷</div>
-            <h2>Upload Bus Board Image</h2>
-            <p>Select an image from your device.</p>
+        <div class="scanner-main-card">
 
-            <input type="file" id="boardImage"
-                accept="image/*">
+            <span class="section-eyebrow">UPLOAD DOCUMENT</span>
+            <h2>Upload Bus Information Board</h2>
+            <p class="scanner-description">
+                Select a clear image of a bus schedule or station display.
+            </p>
 
-            <img id="imagePreview" alt="Bus board preview">
+            <label for="boardImage" class="upload-area">
+                <span class="upload-symbol">+</span>
+                <strong>Select an Image</strong>
+                <span>PNG, JPG or JPEG · Maximum 10 MB</span>
+                <input
+                    type="file"
+                    id="boardImage"
+                    accept="image/png,image/jpeg"
+                    hidden
+                >
+            </label>
+
+            <div id="imagePreviewContainer" class="image-preview-container">
+                <img id="imagePreview" alt="Uploaded bus board preview">
+            </div>
+
+            <button id="scanBoardBtn" class="scan-button" type="button">
+                Scan Information
+            </button>
+
+            <div id="scanResult" class="scan-result" aria-live="polite">
+                <h3>Extracted Information</h3>
+                <p>Upload an image to begin scanning.</p>
+            </div>
+
+            <p class="scanner-disclaimer">
+                Image extraction requires the Gemini Vision backend.
+                Extracted information must be verified before travel.
+            </p>
 
         </div>
 
-        <button id="scanBoard" class="search-buses-btn">
-            ✨ Scan Board
-        </button>
+        <aside class="scanner-info-card">
+            <span class="section-eyebrow">SCAN GUIDELINES</span>
+            <h2>For Better Results</h2>
 
-        <div id="scanResult" class="scan-result">
-            <h3>Extracted Information</h3>
-            <p>Bus Number: <span id="busNumber">-</span></p>
-            <p>Destination: <span id="busDestination">-</span></p>
-            <p>Platform: <span id="busPlatform">-</span></p>
-            <p>Departure: <span id="busDeparture">-</span></p>
-            <p id="scanNote">Upload an image to begin.</p>
-        </div>
+            <div class="scanner-guideline">
+                <strong>Clear Image</strong>
+                <p>Ensure that the complete board is visible.</p>
+            </div>
 
-        <button id="confirmScan" class="guidance-btn">
-            Confirm Information
-        </button>
+            <div class="scanner-guideline">
+                <strong>Good Lighting</strong>
+                <p>Avoid shadows and excessive glare.</p>
+            </div>
+
+            <div class="scanner-guideline">
+                <strong>Readable Text</strong>
+                <p>Capture the bus number, destination and platform clearly.</p>
+            </div>
+
+            <div class="scanner-guideline">
+                <strong>Verify Results</strong>
+                <p>Confirm extracted details with official station information.</p>
+            </div>
+        </aside>
 
     </section>
+
 </main>
+
+<footer class="rm-footer">
+    <strong>ROUTEMATE AI</strong>
+    <p>Smart Transit Information Platform</p>
+    <small>Prototype demonstration · 2026</small>
+</footer>
 
 <div id="toast" class="toast"></div>
 

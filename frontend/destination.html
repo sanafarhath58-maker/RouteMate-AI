@@ -9,80 +9,107 @@
 </head>
 <body>
 
-    <header class="navbar">
-        <div class="brand">
-            <span class="logo">🚌</span>
-            <div>
-                <h2>RouteMate AI</h2>
-                <p>Smart Bus Station Assistant</p>
+<header class="rm-header">
+    <a href="index.html" class="rm-brand">
+        <span class="rm-brand-name">ROUTEMATE <span>AI</span></span>
+        <small>SMART TRANSIT INFORMATION</small>
+    </a>
+    <nav class="rm-nav">
+        <a href="index.html">Home</a>
+        <a href="destination.html">Find Buses</a>
+        <a href="voice.html">AI Assistance</a>
+    </nav>
+</header>
+
+<main class="destination-pro">
+
+    <section class="destination-hero">
+        <span class="section-eyebrow">JOURNEY PLANNER</span>
+        <h1>Where would you like to go?</h1>
+        <p>Search your destination to explore available bus services.</p>
+    </section>
+
+    <section class="destination-content">
+
+        <div class="destination-search-card">
+            <label for="destinationInput">ENTER YOUR DESTINATION</label>
+
+            <div class="destination-search-row">
+                <input
+                    type="text"
+                    id="destinationInput"
+                    placeholder="e.g. Secunderabad, Airport..."
+                    autocomplete="off"
+                >
+                <button id="searchBusesBtn" type="button">
+                    Search Buses
+                </button>
+            </div>
+
+            <div class="destination-actions">
+                <button id="voiceSearchBtn" type="button" class="secondary-btn">
+                    <span aria-hidden="true">🔊</span> Voice Search
+                </button>
+
+                <button id="clearSearchBtn" type="button" class="secondary-btn">
+                    Clear
+                </button>
             </div>
         </div>
 
-        <a href="index.html" class="home-link">⌂ Home</a>
-    </header>
+        <section class="popular-destinations">
+            <div class="destination-section-heading">
+                <span class="section-eyebrow">QUICK ACCESS</span>
+                <h2>Popular Destinations</h2>
+            </div>
 
-    <main class="destination-page">
-
-        <div class="page-heading">
-            <span class="tag">YOUR JOURNEY STARTS HERE</span>
-            <h1>Where do you want to go?</h1>
-            <p>Tell us your destination. We'll help you find the right bus.</p>
-        </div>
-
-        <div class="destination-search">
-            <span>🔍</span>
-            <input
-                type="text"
-                id="destinationInput"
-                placeholder="Search destination..."
-            >
-            <button id="voiceSearch">🎙️</button>
-            <button id="clearSearch">✕</button>
-        </div>
-
-        <section class="popular-section">
-            <h2>Popular Destinations</h2>
-
-            <div class="destination-cards">
-
-                <button class="destination-card" data-destination="Airport">
-                    <span>✈️</span>
+            <div class="destination-grid">
+                <button class="destination-option" data-destination="Airport">
                     <strong>Airport</strong>
+                    <span>View destination</span>
                 </button>
 
-                <button class="destination-card" data-destination="City Center">
-                    <span>🏙️</span>
+                <button class="destination-option" data-destination="City Center">
                     <strong>City Center</strong>
+                    <span>View destination</span>
                 </button>
 
-                <button class="destination-card" data-destination="Central Hub">
-                    <span>🚌</span>
+                <button class="destination-option" data-destination="Central Hub">
                     <strong>Central Hub</strong>
+                    <span>View destination</span>
                 </button>
-
             </div>
         </section>
 
-        <section class="recent-section">
-            <h2>Recent Searches</h2>
-            <div id="recentSearches">
-                <p class="empty-message">Your recent searches will appear here.</p>
+        <section class="recent-searches">
+            <div class="destination-section-heading">
+                <span class="section-eyebrow">YOUR ACTIVITY</span>
+                <h2>Recent Searches</h2>
+            </div>
+
+            <div id="recentSearchList">
+                <p>No recent searches yet.</p>
             </div>
         </section>
 
-        <button class="search-buses-btn" id="searchBuses">
-            Search Buses →
-        </button>
+        <div class="destination-help">
+            <strong>Need help choosing a destination?</strong>
+            <p>Use the AI assistant for additional travel guidance.</p>
+            <a href="voice.html">Talk to AI Assistant →</a>
+        </div>
 
-        <p class="help-text">
-            ✨ Not sure about your destination? Our AI assistant can help.
-        </p>
+    </section>
 
-    </main>
+</main>
 
-    <div id="toast" class="toast"></div>
+<footer class="rm-footer">
+    <strong>ROUTEMATE AI</strong>
+    <p>Smart Transit Information Platform</p>
+    <small>Prototype demonstration · 2026</small>
+</footer>
 
-    <script src="js/app.js"></script>
+<div id="toast" class="toast"></div>
+<script src="js/app.js"></script>
 
 </body>
 </html>

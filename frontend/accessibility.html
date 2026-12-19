@@ -4,86 +4,140 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Accessibility | RouteMate AI</title>
+    <meta name="description" content="Customize RouteMate AI accessibility settings.">
+    <title>Accessibility Settings | RouteMate AI</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<header class="navbar">
-    <div class="brand">
-        <span class="logo">🚌</span>
-        <div>
-            <h2>RouteMate AI</h2>
-            <p>Smart Bus Station Assistant</p>
-        </div>
-    </div>
-    <a href="index.html" class="home-link">⌂ Home</a>
+<header class="rm-header">
+    <a href="index.html" class="rm-brand">
+        <span class="rm-brand-name">ROUTEMATE <span>AI</span></span>
+        <small>SMART TRANSIT INFORMATION</small>
+    </a>
+    <nav class="rm-nav">
+        <a href="index.html">Home</a>
+        <a href="destination.html">Find Buses</a>
+        <a href="voice.html">AI Assistance</a>
+    </nav>
 </header>
 
-<main class="destination-page">
+<main class="access-page">
 
-    <div class="page-heading">
-        <span class="tag">TRAVEL WITHOUT BARRIERS</span>
+    <section class="access-hero">
+        <span class="section-eyebrow">PERSONALISATION</span>
         <h1>Accessibility Settings</h1>
-        <p>Customize your experience for comfortable travel.</p>
-    </div>
-
-    <section class="accessibility-card">
-
-        <label class="setting-row">
-            <span>
-                <strong>🌐 Language</strong>
-                <small>Choose your preferred language</small>
-            </span>
-            <select id="preferredLanguage">
-                <option value="en">English</option>
-                <option value="te">తెలుగు</option>
-                <option value="hi">हिन्दी</option>
-            </select>
-        </label>
-
-        <label class="setting-row">
-            <span>
-                <strong>🔠 Large Text</strong>
-                <small>Increase text size</small>
-            </span>
-            <input type="checkbox" id="largeText">
-        </label>
-
-        <label class="setting-row">
-            <span>
-                <strong>⚫ High Contrast</strong>
-                <small>Improve text visibility</small>
-            </span>
-            <input type="checkbox" id="highContrast">
-        </label>
-
-        <label class="setting-row">
-            <span>
-                <strong>🔊 Audio Guidance</strong>
-                <small>Enable spoken instructions</small>
-            </span>
-            <input type="checkbox" id="audioGuidance">
-        </label>
-
-        <label class="setting-row">
-            <span>
-                <strong>🎯 Simplified Interface</strong>
-                <small>Use a simpler layout</small>
-            </span>
-            <input type="checkbox" id="simpleMode">
-        </label>
-
-        <button id="saveAccessibility" class="search-buses-btn">
-            Save Preferences
-        </button>
-
+        <p>Configure your travel experience according to your needs.</p>
     </section>
 
+    <section class="access-layout">
+
+        <div class="access-main-card">
+            <div class="access-heading">
+                <h2>Display Preferences</h2>
+                <p>Adjust how information appears on your screen.</p>
+            </div>
+
+            <div class="access-setting">
+                <div>
+                    <strong>Large Text</strong>
+                    <p>Increase text size for improved readability.</p>
+                </div>
+                <label class="access-switch">
+                    <input type="checkbox" id="largeText">
+                    <span></span>
+                </label>
+            </div>
+
+            <div class="access-setting">
+                <div>
+                    <strong>High Contrast</strong>
+                    <p>Improve visibility using stronger contrast.</p>
+                </div>
+                <label class="access-switch">
+                    <input type="checkbox" id="highContrast">
+                    <span></span>
+                </label>
+            </div>
+
+            <div class="access-setting">
+                <div>
+                    <strong>Voice Assistance</strong>
+                    <p>Enable spoken guidance where supported.</p>
+                </div>
+                <label class="access-switch">
+                    <input type="checkbox" id="voiceAssist">
+                    <span></span>
+                </label>
+            </div>
+
+            <div class="access-setting">
+                <div>
+                    <strong>Reduced Motion</strong>
+                    <p>Reduce non-essential visual animations.</p>
+                </div>
+                <label class="access-switch">
+                    <input type="checkbox" id="reducedMotion">
+                    <span></span>
+                </label>
+            </div>
+
+            <div class="access-language">
+                <label for="accessLanguage">PREFERRED LANGUAGE</label>
+                <select id="accessLanguage">
+                    <option value="en">English</option>
+                    <option value="te">తెలుగు</option>
+                    <option value="hi">हिन्दी</option>
+                </select>
+            </div>
+
+            <div class="access-buttons">
+                <button id="saveAccessSettings" type="button">
+                    Save Preferences
+                </button>
+                <button id="resetAccessSettings" type="button" class="secondary-btn">
+                    Reset
+                </button>
+            </div>
+
+            <p id="accessStatus" class="access-status" aria-live="polite"></p>
+        </div>
+
+        <aside class="access-info-card">
+            <span class="section-eyebrow">ACCESSIBILITY SUPPORT</span>
+            <h2>Designed for Everyone</h2>
+
+            <div class="access-info-item">
+                <strong>Readable Interface</strong>
+                <p>Adjust text size and contrast for better visibility.</p>
+            </div>
+
+            <div class="access-info-item">
+                <strong>Voice Interaction</strong>
+                <p>Use voice assistance to interact with the platform.</p>
+            </div>
+
+            <div class="access-info-item">
+                <strong>Language Choice</strong>
+                <p>Choose from the supported interface languages.</p>
+            </div>
+
+            <div class="access-info-item">
+                <strong>Simple Navigation</strong>
+                <p>Access essential travel information with fewer steps.</p>
+            </div>
+        </aside>
+
+    </section>
 </main>
 
-<div id="toast" class="toast"></div>
+<footer class="rm-footer">
+    <strong>ROUTEMATE AI</strong>
+    <p>Smart Transit Information Platform</p>
+    <small>Prototype demonstration · 2026</small>
+</footer>
 
+<div id="toast" class="toast"></div>
 <script src="js/app.js"></script>
 
 </body>
