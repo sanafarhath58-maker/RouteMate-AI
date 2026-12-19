@@ -4,71 +4,132 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Voice Assistant | RouteMate AI</title>
+    <title>AI Travel Assistant | RouteMate</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<header class="navbar">
-    <div class="brand">
-        <span class="logo">🚌</span>
-        <div>
-            <h2>RouteMate AI</h2>
-            <p>Smart Bus Station Assistant</p>
-        </div>
-    </div>
-    <a href="index.html" class="home-link">⌂ Home</a>
+<header class="rm-header">
+    <a href="index.html" class="rm-brand">
+        <span class="rm-brand-name">ROUTEMATE <span>AI</span></span>
+        <small>SMART TRANSIT INFORMATION</small>
+    </a>
+
+    <nav class="rm-nav">
+        <a href="index.html">Home</a>
+        <a href="destination.html">Find Buses</a>
+        <a href="bus-results.html">Bus Services</a>
+    </nav>
 </header>
 
-<main class="destination-page voice-page">
+<main class="voice-page">
 
-    <div class="page-heading">
-        <span class="tag">YOUR PERSONAL AI ASSISTANT</span>
-        <h1>How can I help you?</h1>
-        <p>Speak naturally. We'll help you find your bus.</p>
-    </div>
+    <section class="voice-hero">
+        <span class="section-eyebrow">INTELLIGENT TRAVEL SUPPORT</span>
+        <h1>AI Travel Assistant</h1>
+        <p>Ask questions about destinations, bus services and station navigation.</p>
+    </section>
 
-    <section class="voice-card">
+    <section class="voice-workspace">
 
-        <div class="voice-robot">🤖</div>
+        <div class="voice-panel">
 
-        <h2>RouteMate Assistant</h2>
-        <p id="voiceStatus">Tap the microphone and speak.</p>
+            <div class="voice-panel-header">
+                <div>
+                    <span class="assistant-status"></span>
+                    <strong>RouteMate Assistant</strong>
+                </div>
+                <span class="assistant-version">VOICE SUPPORT</span>
+            </div>
 
-        <button id="micButton" class="mic-button">
-            🎙️
-        </button>
+            <div class="conversation-area">
 
-        <div class="voice-wave">〰️ 〰️ 〰️</div>
+                <div class="assistant-message">
+                    <span class="message-label">ROUTEMATE AI</span>
+                    <p id="assistantReply">
+                        Welcome to RouteMate. How can I assist you with your journey today?
+                    </p>
+                </div>
 
-        <div class="recognized-box">
-            <strong>You said:</strong>
-            <p id="recognizedText">Your speech will appear here.</p>
+                <div class="user-message">
+                    <span class="message-label">YOUR MESSAGE</span>
+                    <p id="userSpeech">
+                        Your spoken message will appear here.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="voice-input-area">
+
+                <label for="voiceInput">TYPE YOUR QUESTION</label>
+
+                <div class="voice-text-row">
+                    <input
+                        type="text"
+                        id="voiceInput"
+                        placeholder="Ask about a destination or bus..."
+                    >
+                    <button id="sendMessage" type="button">Send</button>
+                </div>
+
+                <div class="voice-controls">
+                    <button id="micButton" type="button" class="mic-button">
+                        <span aria-hidden="true">🎙</span> Start Voice
+                    </button>
+
+                    <button id="stopSpeech" type="button" class="secondary-btn">
+                        Stop Speaking
+                    </button>
+                </div>
+
+                <p class="voice-note">
+                    Voice recognition availability depends on your browser.
+                    AI responses in this prototype may use demonstration logic.
+                </p>
+
+            </div>
+
         </div>
 
-        <div class="recognized-box">
-            <strong>Assistant:</strong>
-            <p id="assistantResponse">Hello! Where would you like to go?</p>
-        </div>
+        <aside class="voice-help-panel">
+            <span class="section-eyebrow">ASSISTANCE GUIDE</span>
+            <h2>What can I help with?</h2>
 
-        <div class="voice-input">
-            <input id="voiceTextInput"
-                type="text"
-                placeholder="Type your destination...">
-            <button id="sendVoiceText">Send</button>
-        </div>
+            <div class="voice-help-item">
+                <strong>Bus Information</strong>
+                <p>Ask about available bus services and schedules.</p>
+            </div>
 
-        <button id="stopSpeaking" class="guidance-btn">
-            Stop Speaking
-        </button>
+            <div class="voice-help-item">
+                <strong>Platform Guidance</strong>
+                <p>Find your assigned platform and navigation instructions.</p>
+            </div>
+
+            <div class="voice-help-item">
+                <strong>Destination Search</strong>
+                <p>Get help finding your travel destination.</p>
+            </div>
+
+            <div class="voice-help-item">
+                <strong>Accessibility Support</strong>
+                <p>Explore available accessibility assistance.</p>
+            </div>
+        </aside>
 
     </section>
 
 </main>
 
+<footer class="rm-footer">
+    <strong>ROUTEMATE AI</strong>
+    <p>Smart Transit Information Platform</p>
+    <small>Prototype demonstration · 2026</small>
+</footer>
+
 <div id="toast" class="toast"></div>
 
-<script src="js/app.js"></script>
+<script src="voice.js"></script>
 
 </body>
 </html>

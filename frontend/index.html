@@ -4,98 +4,134 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RouteMate AI | Smart Bus Assistant</title>
+    <meta name="description" content="RouteMate AI - Smart transit information and station assistance platform.">
+    <title>RouteMate AI | Smart Transit Information</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <header class="navbar">
-        <div class="brand">
-            <span class="logo">🚌</span>
-            <div>
-                <h2>RouteMate AI</h2>
-                <p>Smart Bus Station Assistant</p>
-            </div>
+<header class="header">
+    <h2>ROUTEMATE <span style="color:#C5A96B">AI</span></h2>
+
+    <nav style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+        <a href="index.html">Home</a>
+        <a href="destination.html">Find Buses</a>
+        <a href="voice.html">AI Assistant</a>
+        <a href="accessibility.html">Accessibility</a>
+        <a href="admin.html">Admin</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero">
+        <p style="color:#D9B66F;font-weight:700;letter-spacing:1.5px">
+            SMART TRANSIT INFORMATION PLATFORM
+        </p>
+
+        <h1>Your journey,<br>clearly connected.</h1>
+
+        <p>
+            Access bus schedules, destination information,
+            platform guidance and intelligent travel assistance
+            through one unified platform.
+        </p>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="homeDestination"
+                placeholder="Enter your destination..."
+                aria-label="Enter your destination"
+            >
+
+            <button id="homeSearchBtn" type="button">
+                Search Buses →
+            </button>
         </div>
 
-        <select id="language">
-            <option value="en">English</option>
-            <option value="te">తెలుగు</option>
-            <option value="hi">हिन्दी</option>
-        </select>
-    </header>
+        <p style="font-size:12px;margin-top:15px">
+            Simple. Accessible. Intelligent.
+        </p>
+    </section>
 
-    <main class="hero">
-        <section class="hero-content">
-            <span class="tag">✦ YOUR SMART TRAVEL PARTNER</span>
+    <section>
+        <h2>Explore Station Services</h2>
+        <p style="margin:8px 0 20px">
+            Essential travel information and assistance in one place.
+        </p>
 
-            <h1>Your Smart<br>
-                <span>Bus Station</span><br>
-                Companion.
-            </h1>
+        <div class="services-grid">
 
-            <p class="description">
-                Find the right bus, discover your platform
-                and travel confidently with your AI assistant.
-            </p>
+            <a href="destination.html" class="service-card">
+                <h3>Destination Search</h3>
+                <p>Find available buses and destination information.</p>
+            </a>
 
-            <div class="search-box">
-                <input type="text" id="destination"
-                    placeholder="Where do you want to go?">
-                <button id="searchBtn">➜</button>
-            </div>
+            <a href="navigation.html" class="service-card">
+                <h3>Platform Navigation</h3>
+                <p>View platform guidance and route information.</p>
+            </a>
 
-            <div class="quick-actions">
-                <button class="action" data-page="voice">🎙️ Speak with AI</button>
-                <button class="action" data-page="scanner">📷 Scan Bus Board</button>
-                <button class="action" data-page="planner">📍 Plan My Route</button>
-                <button class="action" data-page="accessibility">♿ Accessibility</button>
-            </div>
+            <a href="voice.html" class="service-card">
+                <h3>AI Voice Assistant</h3>
+                <p>Get assistance through voice interaction.</p>
+            </a>
 
-            <button class="lost-btn" data-page="lost">
-                🆘 I'M LOST – HELP ME
-            </button>
+            <a href="scanner.html" class="service-card">
+                <h3>Bus Board Scanner</h3>
+                <p>Upload a bus information board for scanning.</p>
+            </a>
 
-            <div class="live-status">
-                <span class="dot"></span>
-                Live Updates Available
-            </div>
-        </section>
+            <a href="accessibility.html" class="service-card">
+                <h3>Accessibility Services</h3>
+                <p>Explore accessible interface settings.</p>
+            </a>
 
-        <section class="hero-visual">
-            <div class="circle circle-one"></div>
-            <div class="circle circle-two"></div>
+            <a href="lost.html" class="service-card">
+                <h3>I'm Lost Assistance</h3>
+                <p>Get help finding your way around the station.</p>
+            </a>
 
-            <div class="robot">🤖</div>
+        </div>
+    </section>
 
-            <div class="floating-card">
-                ✦ Your journey, made easier.
-            </div>
+    <section class="passenger-alerts">
+        <h2>Station Information & Alerts</h2>
 
-            <div class="bottom-card">
-                <span>🚌</span>
-                <div>
-                    <strong>Travel Smart</strong>
-                    <p>We'll guide you every step.</p>
-                </div>
-            </div>
-        </section>
-    </main>
+        <p style="margin:8px 0 15px">
+            Updates published by the demonstration admin dashboard.
+        </p>
 
+        <div id="passengerAlerts">
+            <p>No new alerts at the moment.</p>
+        </div>
+    </section>
 
-<section class="passenger-alerts">
-    <h2>📢 Latest Bus Station Alerts</h2>
-    <div id="passengerAlerts">
-        <p>No new alerts at the moment.</p>
-    </div>
-</section>
+    <section class="card">
+        <h2>Designed for Better Travel</h2>
 
-    <footer>
-        RouteMate AI © 2026 | From Confusion to Confidence.
-    </footer>
+        <p style="margin-top:10px">
+            RouteMate AI brings destination search, station navigation,
+            voice assistance and accessibility features together.
+            Information shown in this prototype may use demonstration data.
+        </p>
+    </section>
 
-    <div id="toast" class="toast"></div>
+</main>
 
-    <script src="js/app.js"></script>
+<footer>
+    <h3 style="color:white">ROUTEMATE AI</h3>
+    <p>Smart Transit Information Platform</p>
+
+    <p style="margin-top:8px">
+        © 2026 RouteMate AI. Prototype demonstration.
+    </p>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/app.js"></script>
+
 </body>
 </html>
